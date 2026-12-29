@@ -1,0 +1,38 @@
+node_modules/
+dist/
+.astro/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+
+# Herramientas y documentación privadas del proyecto
+/.codex/
+/.agents/
+/AGENTS.md
+/docs/
+/prototypes/
+/scripts/verify-studio.mjs
+
+# Credenciales y otros archivos sensibles
+.envrc
+.npmrc
+.aws/
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+credentials.json
+service-account*.json
+secrets.*
+*.secret
+
+# Registros locales
+*.log

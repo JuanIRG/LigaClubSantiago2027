@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import logo from '../assets/logoLiga.png';
+import { Image } from 'astro:assets';
+import { eventName, home, sections } from '../pagesData';
+
+interface Props {
+  page: typeof home | (typeof sections)[number];
+}
+const { page } = Astro.props;
+const title = page.path === '/' ? eventName : `${page.heading} | ${eventName}`;
+const site = Astro.site ?? import.meta.env.PUBLIC_SITE_URL;
+const image = '/liga-2027.png';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={page.description} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="preload" href="/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={eventName} />
+    {site && <meta property="og:url" content={new URL(page.path, site).href} />}
+    <meta property="og:image" content={site ? new URL(image, site).href : image} />
+    <meta property="og:image:alt" content={`Escudo de la ${eventName}, tenis de mesa`} />
+    {page.path === '/' && (
+      <script is:inline>
+        const root = document.documentElement;
+        root.classList.add('espera-anton');
+        document.fonts.load('40px Anton').finally(() => root.classList.remove('espera-anton'));
+      </script>
+    )}
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/" aria-label={`${eventName}, tenis de mesa, inicio`}>
+        <Image src={logo} width={76} widths={[76,152,228,342]} sizes="(max-width:600px) 52px, (max-width:960px) 60px, clamp(136px, 10.66vw, 168px)" alt="" loading="eager" />
+        <span>{eventName}</span>
+      </a>
+      <button hidden aria-expanded="false" aria-controls="menu">
+        <span>Abrir menú</span><i aria-hidden="true"></i>
+      </button>
+      <nav id="menu" aria-label="Principal">
+        {[home, ...sections].map(({path, label}) =>
+          <a href={path} aria-current={path === page.path ? 'page' : undefined}>{label}</a>
+        )}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>© 2027 Liga Club Santiago</footer>
+    <script>
+      const button = document.querySelector('header button')!;
+      const label = button.querySelector('span')!;
+      function toggle(open: boolean) {
+        button.setAttribute('aria-expanded', String(open));
+        label.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+      }
+      button.removeAttribute('hidden');
+      button.addEventListener('click', () => toggle(button.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true' && button.getClientRects().length) {
+          toggle(false);
+          (button as HTMLButtonElement).focus();
+        }
+      });
+    </script>
+  </body>
+</html>

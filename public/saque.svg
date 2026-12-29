@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" fill="#191814">
+  <defs>
+    <pattern id="points" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <circle cx="3" cy="3" r="1.65"/>
+    </pattern>
+    <pattern id="fine" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <circle cx="2" cy="2" r=".85" fill="#f6e8c8"/>
+    </pattern>
+    <path id="blade" d="M-207 -8 C-207 -140 -127 -207 0 -207 S207 -140 207 -8 Q207 105 91 161 Q56 179 50 219 L-50 219 Q-56 179 -91 161 Q-207 105 -207 -8Z"/>
+    <path id="handle" d="M-52 148 Q-52 136 -40 136 H40 Q52 136 52 148 Q32 270 57 437 Q0 455 -57 437 Q-32 270 -52 148Z"/>
+  </defs>
+  <path d="M520 520L1200 134V520" fill="#cf291d"/>
+  <path d="M455 520L1200 130V151L516 520M984 225L1200 93V109Z" fill="#cf291d"/>
+  <path d="M1200 275L642 520H1200" fill="url(#points)"/>
+  <path d="M1200 343L659 520H1200"/>
+  <path d="M1200 326L746 485L1200 318M845 520L1200 401V407L891 520" fill="#f5e9cc"/>
+  <path d="M1200 449L1000 520H1200" fill="url(#fine)"/>
+
+  <g transform="translate(952 194) rotate(51) skewX(-6) scale(.92 .98)" stroke="#191814" stroke-width="5" stroke-linejoin="round">
+    <use href="#blade" y="27"/>
+    <use href="#blade" y="21" fill="#dfa047"/>
+    <use href="#blade" y="14" fill="#f5e9cc"/>
+    <use href="#blade" y="8" fill="#b01a0d"/>
+    <use href="#blade" fill="#dd2c1d"/>
+    <use href="#blade" fill="url(#points)" opacity=".22" stroke="none"/>
+    <path d="M-199 -48Q-198 132 168 93Q45 181 -71 164Q-221 88 -199 -48" fill="url(#points)" stroke="none"/>
+    <path d="M-196 16Q-171 126 90 151L47 213H-47Q-50 174 -94 153Q-181 109 -196 16" stroke="none"/>
+    <path d="M-200 -50Q-174 -194 10 -200Q-152 -186 -200 -50" fill="#f8deb0" stroke="none"/>
+    <use href="#handle" y="21"/>
+    <use href="#handle" y="14" fill="#e8aa4d"/>
+    <use href="#handle" y="7" fill="#f3d198"/>
+    <use href="#handle"/>
+    <path d="M-47 139H-32Q-16 264 -38 438L-53 435Q-29 275 -47 139M-21 139H-14L-22 441H-28Z" fill="#dfa047" stroke="none"/>
+    <path d="M25 145Q15 323 39 435L49 432Q27 275 43 145Z" fill="url(#fine)" stroke="none"/>
+  </g>
+  <g transform="translate(662 203) rotate(-23)">
+    <path d="M-11 -58L290 -75L-8 -51M20 -35L230 -46L30 -25M34 -4L175 -11L45 4M21 24L121 18L16 33" fill="#191814"/>
+    <circle r="63" fill="#fff7e2" stroke="#191814" stroke-width="6"/>
+    <path d="M-58 -5A58 58 0 0 0 58 -3Q6 77 -58 -5" fill="url(#points)"/>
+    <path d="M-56 15A58 58 0 0 0 51 28Q-7 76 -56 15"/>
+  </g>
+</svg>

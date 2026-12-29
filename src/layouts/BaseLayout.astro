@@ -9,8 +9,10 @@ interface Props {
 }
 const { page } = Astro.props;
 const title = page.path === '/' ? eventName : `${page.heading} | ${eventName}`;
-const site = Astro.site ?? import.meta.env.PUBLIC_SITE_URL;
-const image = '/liga-2027.png';
+const base = import.meta.env.BASE_URL;
+const site = Astro.site!;
+const image = `${base}liga-2027.png`;
+const pageUrl = new URL(`${base}${page.path.slice(1)}`, site).href;
 ---
 <!doctype html>
 <html lang="es">
@@ -20,14 +22,14 @@ const image = '/liga-2027.png';
     <title>{title}</title>
     <meta name="description" content={page.description} />
     <meta name="robots" content="noindex" />
-    <link rel="icon" href="/favicon.png" />
-    <link rel="preload" href="/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="icon" href={`${base}favicon.png`} />
+    <link rel="preload" href={`${base}Anton-Regular.ttf`} as="font" type="font/ttf" crossorigin />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={page.description} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={eventName} />
-    {site && <meta property="og:url" content={new URL(page.path, site).href} />}
-    <meta property="og:image" content={site ? new URL(image, site).href : image} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={new URL(image, site).href} />
     <meta property="og:image:alt" content={`Escudo de la ${eventName}, tenis de mesa`} />
     {page.path === '/' && (
       <script is:inline>
@@ -39,7 +41,7 @@ const image = '/liga-2027.png';
   </head>
   <body>
     <header>
-      <a class="brand" href="/" aria-label={`${eventName}, tenis de mesa, inicio`}>
+      <a class="brand" href={base} aria-label={`${eventName}, tenis de mesa, inicio`}>
         <Image src={logo} width={76} widths={[76,152,228,342]} sizes="(max-width:600px) 52px, (max-width:960px) 60px, clamp(136px, 10.66vw, 168px)" alt="" loading="eager" />
         <span>{eventName}</span>
       </a>
@@ -48,7 +50,7 @@ const image = '/liga-2027.png';
       </button>
       <nav id="menu" aria-label="Principal">
         {[home, ...sections].map(({path, label}) =>
-          <a href={path} aria-current={path === page.path ? 'page' : undefined}>{label}</a>
+          <a href={`${base}${path.slice(1)}`} aria-current={path === page.path ? 'page' : undefined}>{label}</a>
         )}
       </nav>
     </header>

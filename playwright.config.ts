@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
+import astroConfig from './astro.config.mjs';
 
+const baseURL = `http://127.0.0.1:4321${astroConfig.base}`;
 export default defineConfig({
   testDir: './tests',
   fullyParallel: false,
@@ -7,7 +9,7 @@ export default defineConfig({
   retries: 0,
   reporter: 'list',
 use: {
-  baseURL: 'http://127.0.0.1:4321',
+  baseURL,
   trace: 'retain-on-failure',
   screenshot: 'only-on-failure',
   video: 'off',
@@ -17,7 +19,7 @@ use: {
 },
   webServer: {
     command: 'node scripts/serve-dist.mjs',
-    url: 'http://127.0.0.1:4321',
+    url: baseURL,
     reuseExistingServer: false,
     timeout: 60_000,
   },

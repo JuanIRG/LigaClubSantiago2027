@@ -23,11 +23,13 @@ La compilación genera los archivos estáticos en `dist/`.
 
 Las pruebas de navegación se ejecutan con `npm test` después de compilar. Requieren Chrome o Chromium disponible para Playwright. La variable `PW_CHROMIUM_EXECUTABLE` permite indicar su ejecutable. `npm run verify` agrupa la comprobación de tipos, la compilación y las pruebas.
 
-## Publicación futura en GitHub Pages
+## GitHub Pages
 
-Antes de publicar se debe confirmar la URL de destino y configurar `site` y, si se usa una ruta de repositorio, `base` y las rutas de recursos y navegación correspondientes. La configuración de publicación queda pendiente.
+El destino configurado es https://juanirg.github.io/LigaClubSantiago2027/. La configuración de Astro define `site` y `base`. Los enlaces y recursos usan la subruta y los metadatos comparten esa URL pública.
 
-`PUBLIC_SITE_URL` permite definir la URL pública para los metadatos al compilar. El archivo `.env.example` contiene únicamente esta variable pública vacía.
+El workflow `.github/workflows/deploy.yml` utiliza la acción oficial de Astro y despliega al recibir cambios en `main`. También admite ejecución manual. Para habilitarlo, seleccionar **GitHub Actions** como origen en **Settings → Pages** del repositorio.
+
+Después de compilar, `npm run preview` ofrece la vista local bajo `/LigaClubSantiago2027/`. El servidor de pruebas y Playwright comprueban esa misma subruta.
 
 El sitio conserva `noindex`. Su cambio requiere una decisión expresa.
 
